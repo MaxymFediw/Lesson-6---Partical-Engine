@@ -2,9 +2,9 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
-namespace Lesson_6___Partical_Engine
+namespace Lesson_6___Partical_Engine //Maxym F.
 {
-    public class Game1 : Game
+    public class Game1 : Game 
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
