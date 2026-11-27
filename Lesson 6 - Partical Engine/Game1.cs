@@ -1,13 +1,23 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System.Collections.Generic;
 
 namespace Lesson_6___Partical_Engine //Maxym F.
 {
+
+    
+
     public class Game1 : Game 
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+
+        MouseState mouseState;
+        KeyboardState keyboardState;
+        KeyboardState prevKeyboardState;
+        ParticleEngine particleEngine;
+        List<Texture2D> particles;
 
         public Game1()
         {
@@ -20,7 +30,16 @@ namespace Lesson_6___Partical_Engine //Maxym F.
         {
             // TODO: Add your initialization logic here
 
+            particles = new List<Texture2D>();
+            
             base.Initialize();
+            
+            particleEngine = new ParticleEngine(particles, Vector2.Zero, false);
+            
+            particleEngine.Enabled = false;
+
+            particleEngine.Color = Color.White;
+
         }
 
         protected override void LoadContent()
@@ -28,6 +47,12 @@ namespace Lesson_6___Partical_Engine //Maxym F.
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
             // TODO: use this.Content to load your game content here
+
+            particles.Add(Content.Load<Texture2D>("Images/circle"));
+            particles.Add(Content.Load<Texture2D>("Images/diamond"));
+            particles.Add(Content.Load<Texture2D>("Images/star"));
+
+
         }
 
         protected override void Update(GameTime gameTime)
@@ -37,14 +62,80 @@ namespace Lesson_6___Partical_Engine //Maxym F.
 
             // TODO: Add your update logic here
 
+
+
+            mouseState = Mouse.GetState();
+
+            prevKeyboardState = keyboardState;
+
+            keyboardState = Keyboard.GetState();
+
+            particleEngine.EmitterLocation = mouseState.Position.ToVector2();
+
+            if (mouseState.LeftButton == ButtonState.Pressed) 
+            {
+                particleEngine.Enabled = true;
+            }
+
+            else 
+                particleEngine.Enabled = false;
+
+            
+            //Colours:
+           
+            
+            if (keyboardState.IsKeyDown(Keys.D1) && prevKeyboardState != keyboardState) 
+            {
+                particleEngine.Color = Color.Red;
+                
+            }
+
+            else if (keyboardState.IsKeyDown(Keys.D2) && prevKeyboardState != keyboardState)
+            {
+                particleEngine.Color = Color.Magenta;
+            }
+
+            else if (keyboardState.IsKeyDown(Keys.D3) && prevKeyboardState != keyboardState)
+            {
+                particleEngine.Color = Color.Blue;
+            }
+
+            else if (keyboardState.IsKeyDown(Keys.D4) && prevKeyboardState != keyboardState)
+            {
+                particleEngine.Color = Color.Orange;
+            }
+
+            if (keyboardState.IsKeyDown(Keys.D5) && prevKeyboardState != keyboardState && !particleEngine.RandomColor)
+            {
+                particleEngine.RandomColor = true;
+            }
+
+            else if (keyboardState.IsKeyDown(Keys.D5) && prevKeyboardState != keyboardState && particleEngine.RandomColor)
+            {
+                particleEngine.RandomColor = false;
+            }
+
+
+
+                particleEngine.Update();
+            
+            
             base.Update(gameTime);
         }
 
         protected override void Draw(GameTime gameTime)
         {
-            GraphicsDevice.Clear(Color.CornflowerBlue);
+            GraphicsDevice.Clear(Color.Black);
 
             // TODO: Add your drawing code here
+
+            _spriteBatch.Begin();
+            
+            
+            particleEngine.Draw(_spriteBatch);
+            
+            
+            _spriteBatch.End();
 
             base.Draw(gameTime);
         }
