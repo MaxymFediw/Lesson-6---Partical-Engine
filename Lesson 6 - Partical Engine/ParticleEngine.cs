@@ -59,6 +59,8 @@ namespace Lesson_6___Partical_Engine
             _color = Color;
         }
 
+       
+
         private Particle GenerateNewParticle()
         {
             Texture2D texture = _textures[_generator.Next(_textures.Count)];

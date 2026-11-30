@@ -110,6 +110,11 @@ namespace Lesson_6___Partical_Engine //Maxym F.
                 particleEngine.RandomColor = true;
             }
 
+            else if (keyboardState.IsKeyDown(Keys.D6) && prevKeyboardState != keyboardState)
+            {
+                particleEngine.Color = Color.White;
+            }
+
             else if (keyboardState.IsKeyDown(Keys.D5) && prevKeyboardState != keyboardState && particleEngine.RandomColor)
             {
                 particleEngine.RandomColor = false;
