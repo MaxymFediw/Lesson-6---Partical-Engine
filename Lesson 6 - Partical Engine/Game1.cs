@@ -18,6 +18,8 @@ namespace Lesson_6___Partical_Engine //Maxym F.
         KeyboardState prevKeyboardState;
         ParticleEngine particleEngine;
         List<Texture2D> particles;
+        MouseState prevMouseState;
+
 
         public Game1()
         {
@@ -30,6 +32,8 @@ namespace Lesson_6___Partical_Engine //Maxym F.
         {
             // TODO: Add your initialization logic here
 
+
+
             particles = new List<Texture2D>();
             
             base.Initialize();
@@ -39,6 +43,9 @@ namespace Lesson_6___Partical_Engine //Maxym F.
             particleEngine.Enabled = false;
 
             particleEngine.Color = Color.White;
+
+            particleEngine.Size = 4;
+            particleEngine.MaxSize = 8;
 
         }
 
@@ -63,6 +70,7 @@ namespace Lesson_6___Partical_Engine //Maxym F.
             // TODO: Add your update logic here
 
 
+            prevMouseState = mouseState;
 
             mouseState = Mouse.GetState();
 
@@ -120,7 +128,32 @@ namespace Lesson_6___Partical_Engine //Maxym F.
                 particleEngine.RandomColor = false;
             }
 
+            //Size
 
+            int scroll = mouseState.ScrollWheelValue - prevMouseState.ScrollWheelValue;
+
+
+            if (scroll > 0 && keyboardState.IsKeyDown(Keys.N) && particleEngine.Size < particleEngine.MaxSize)
+            {
+                particleEngine.Size += 1;
+                
+            }
+
+            else if (scroll < 0 && particleEngine.Size >= 2 && keyboardState.IsKeyDown(Keys.N) && particleEngine.Size > 0)
+            {
+                particleEngine.Size -= 1;
+                
+            }
+
+            if (scroll > 0 && keyboardState.IsKeyDown(Keys.M))
+            {
+                particleEngine.MaxSize += 1;
+            }
+
+            else if (scroll < 0 && keyboardState.IsKeyDown(Keys.M) && particleEngine.Size < particleEngine.MaxSize) 
+            {
+                particleEngine.MaxSize -= 1;
+            }
 
                 particleEngine.Update();
             

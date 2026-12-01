@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -23,6 +24,10 @@ namespace Lesson_6___Partical_Engine
         private List<Texture2D> _textures;
         private bool _enabled;
         private Color _color;
+        public int _minSize;
+        public int _maxSize;
+
+        
 
         private bool _randomColor;
         public bool Enabled
@@ -47,6 +52,18 @@ namespace Lesson_6___Partical_Engine
             get { return _randomColor; }
             set { _randomColor = value; }
             
+        }
+
+        public int Size 
+        {
+            get { return _minSize; }
+            set { _minSize = value; }
+        }
+
+        public int MaxSize 
+        {
+            get { return _maxSize; }
+            set { _maxSize = value; }
         }
 
         public ParticleEngine(List<Texture2D> textures, Vector2 location, bool enabled)
@@ -75,6 +92,7 @@ namespace Lesson_6___Partical_Engine
 
             Color color;
 
+            
 
             if (_randomColor) 
             {
@@ -84,7 +102,8 @@ namespace Lesson_6___Partical_Engine
             else 
                 color = _color;
 
-            int size = _generator.Next(5, 10);
+            int size = _generator.Next(_minSize, _maxSize);
+            
             int ttl = 20 + _generator.Next(40);
            
             return new Particle(texture, position, velocity, angle, angularVelocity, color, size, ttl);
