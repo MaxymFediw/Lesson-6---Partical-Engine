@@ -26,6 +26,7 @@ namespace Lesson_6___Partical_Engine
         private Color _color;
         public int _minSize;
         public int _maxSize;
+        public bool _gravity;
 
         
 
@@ -52,6 +53,12 @@ namespace Lesson_6___Partical_Engine
             get { return _randomColor; }
             set { _randomColor = value; }
             
+        }
+
+        public bool Gravity 
+        {
+            get { return _gravity; }
+            set { _gravity = value; }
         }
 
         public int Size 
@@ -105,9 +112,15 @@ namespace Lesson_6___Partical_Engine
             int size = _generator.Next(_minSize, _maxSize);
             
             int ttl = 20 + _generator.Next(40);
+
+            if (_gravity) 
+            {
+               
+            }
            
             return new Particle(texture, position, velocity, angle, angularVelocity, color, size, ttl);
 
+           
            
         }
 
