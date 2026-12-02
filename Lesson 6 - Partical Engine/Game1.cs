@@ -155,6 +155,11 @@ namespace Lesson_6___Partical_Engine //Maxym F.
                 particleEngine.MaxSize -= 1;
             }
 
+            if (keyboardState.IsKeyDown(Keys.G)) 
+            {
+                //multiply however the particles move by -1 to make them fall as if affected by gravity.
+            }
+
                 particleEngine.Update();
             
             
