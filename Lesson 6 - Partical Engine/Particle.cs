@@ -43,8 +43,11 @@ namespace Lesson_6___Partical_Engine
             get { return _TTL <= 0; }
         }
 
-        public void Update() 
+        public void Update(bool gravity) 
         {
+            if (gravity)
+                _velocity.Y += 0.2f;
+
             _position += _velocity;
             _angle += _angularVelocity;
             _rect.Location = _position.ToPoint();

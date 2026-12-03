@@ -81,6 +81,7 @@ namespace Lesson_6___Partical_Engine
             _generator = new Random();
             _enabled = enabled;
             _color = Color;
+            _gravity = false;
         }
 
        
@@ -115,7 +116,7 @@ namespace Lesson_6___Partical_Engine
 
             if (_gravity) 
             {
-               
+                velocity *= -1;
             }
            
             return new Particle(texture, position, velocity, angle, angularVelocity, color, size, ttl);
@@ -139,7 +140,7 @@ namespace Lesson_6___Partical_Engine
             
             for (int i = 0; i < _particles.Count; i++)
             {
-                _particles[i].Update();
+                _particles[i].Update(_gravity);
                 if (_particles[i].Dead)
                 {
                     _particles.RemoveAt(i);
